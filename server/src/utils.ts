@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
+import { PublicUser } from "../../shared/types";
 import { DbUser, JwtPayload } from "./types";
 
-const secretKey =
+export const secretKey =
   process.env.JWT_SECRET || "infewirnribounweijcbsdkjcnakjsnjnijcnds";
 
 export const generateToken = (user: DbUser) => {
@@ -12,7 +13,7 @@ export const generateToken = (user: DbUser) => {
   return token;
 };
 
-export const mapTopublicUser = (user: DbUser) => ({
+export const mapTopublicUser = (user: DbUser): PublicUser => ({
   id: user.id,
   name: user.name,
   email: user.email,
